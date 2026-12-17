@@ -11,20 +11,22 @@ class Pengukuran extends Model
 
     protected $fillable = [
         'balita_id',
-        'dicatat_oleh',
-        'tanggal_pengukuran',
+        'sesi_kelas_id',
+        'tanggal',
         'umur_bulan',
         'berat_badan',
         'tinggi_badan',
         'lingkar_kepala',
         'status_risiko',
+        'keterangan',
         'catatan',
     ];
 
     protected function casts(): array
     {
         return [
-            'tanggal_pengukuran' => 'date',
+            'tanggal' => 'date',
+            'umur_bulan' => 'integer',
             'berat_badan' => 'decimal:2',
             'tinggi_badan' => 'decimal:2',
             'lingkar_kepala' => 'decimal:2',
@@ -36,8 +38,8 @@ class Pengukuran extends Model
         return $this->belongsTo(Balita::class);
     }
 
-    public function pencatat(): BelongsTo
+    public function sesiKelas(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'dicatat_oleh');
+        return $this->belongsTo(SesiKelas::class);
     }
 }

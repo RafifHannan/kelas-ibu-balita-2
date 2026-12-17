@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class SesiKelas extends Model
 {
@@ -12,18 +13,23 @@ class SesiKelas extends Model
 
     protected $fillable = [
         'kelas_id',
-        'judul_sesi',
+        'pertemuan_ke',
+        'topik',
         'tanggal',
-        'waktu_mulai',
-        'waktu_selesai',
+        'jam_mulai',
+        'jam_selesai',
         'status',
-        'catatan',
+        'mulai_at',
+        'selesai_at',
     ];
 
     protected function casts(): array
     {
         return [
             'tanggal' => 'date',
+            'mulai_at' => 'datetime',
+            'selesai_at' => 'datetime',
+            'pertemuan_ke' => 'integer',
         ];
     }
 
@@ -40,5 +46,15 @@ class SesiKelas extends Model
     public function nilaiTes(): HasMany
     {
         return $this->hasMany(NilaiTes::class);
+    }
+
+    public function pengukuran(): HasMany
+    {
+        return $this->hasMany(Pengukuran::class);
+    }
+
+    public function laporanKelas(): HasOne
+    {
+        return $this->hasOne(LaporanKelas::class);
     }
 }

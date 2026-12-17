@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Balita extends Model
 {
@@ -12,14 +11,14 @@ class Balita extends Model
 
     protected $fillable = [
         'ibu_wali_id',
-        'posyandu_id',
-        'kelas_id',
-        'nama_balita',
+        'nama',
         'nik',
         'jenis_kelamin',
         'tanggal_lahir',
         'berat_lahir',
         'panjang_lahir',
+        'kelas_id',
+        'aktif',
     ];
 
     protected function casts(): array
@@ -28,6 +27,7 @@ class Balita extends Model
             'tanggal_lahir' => 'date',
             'berat_lahir' => 'decimal:2',
             'panjang_lahir' => 'decimal:2',
+            'aktif' => 'boolean',
         ];
     }
 
@@ -36,28 +36,8 @@ class Balita extends Model
         return $this->belongsTo(IbuWali::class);
     }
 
-    public function posyandu(): BelongsTo
-    {
-        return $this->belongsTo(Posyandu::class);
-    }
-
     public function kelas(): BelongsTo
     {
         return $this->belongsTo(Kelas::class);
-    }
-
-    public function kehadiran(): HasMany
-    {
-        return $this->hasMany(Kehadiran::class);
-    }
-
-    public function nilaiTes(): HasMany
-    {
-        return $this->hasMany(NilaiTes::class);
-    }
-
-    public function pengukuran(): HasMany
-    {
-        return $this->hasMany(Pengukuran::class);
     }
 }

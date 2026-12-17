@@ -11,17 +11,16 @@ class NilaiTes extends Model
 
     protected $fillable = [
         'sesi_kelas_id',
-        'balita_id',
-        'nilai_pre_test',
-        'nilai_post_test',
-        'catatan',
+        'ibu_wali_id',
+        'pretest',
+        'posttest',
     ];
 
     protected function casts(): array
     {
         return [
-            'nilai_pre_test' => 'decimal:2',
-            'nilai_post_test' => 'decimal:2',
+            'pretest' => 'decimal:2',
+            'posttest' => 'decimal:2',
         ];
     }
 
@@ -30,8 +29,8 @@ class NilaiTes extends Model
         return $this->belongsTo(SesiKelas::class);
     }
 
-    public function balita(): BelongsTo
+    public function ibuWali(): BelongsTo
     {
-        return $this->belongsTo(Balita::class);
+        return $this->belongsTo(IbuWali::class);
     }
 }

@@ -12,21 +12,34 @@ class IbuWali extends Model
     protected $table = 'ibu_wali';
 
     protected $fillable = [
-        'posyandu_id',
         'nik',
-        'nama_lengkap',
+        'nama',
+        'email',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'hubungan',
         'no_hp',
         'alamat',
+        'posyandu_id',
+        'aktif',
     ];
 
-    public function user(): HasOne
+    protected function casts(): array
     {
-        return $this->hasOne(User::class);
+        return [
+            'tanggal_lahir' => 'date',
+            'aktif' => 'boolean',
+        ];
     }
 
     public function posyandu(): BelongsTo
     {
         return $this->belongsTo(Posyandu::class);
+    }
+
+    public function user(): HasOne
+    {
+        return $this->hasOne(User::class);
     }
 
     public function balita(): HasMany

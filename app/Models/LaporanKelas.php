@@ -10,36 +10,40 @@ class LaporanKelas extends Model
     protected $table = 'laporan_kelas';
 
     protected $fillable = [
-        'kelas_id',
-        'posyandu_id',
-        'created_by',
-        'judul_laporan',
-        'periode_mulai',
-        'periode_selesai',
-        'ringkasan',
-        'file_path',
+        'sesi_kelas_id',
+        'kader_id',
+        'jumlah_hadir',
+        'jumlah_tidak_hadir',
+        'rata_pretest',
+        'rata_posttest',
+        'jumlah_diukur',
+        'jumlah_berisiko',
+        'catatan',
+        'kendala',
+        'status',
+        'dikirim_at',
     ];
 
     protected function casts(): array
     {
         return [
-            'periode_mulai' => 'date',
-            'periode_selesai' => 'date',
+            'jumlah_hadir' => 'integer',
+            'jumlah_tidak_hadir' => 'integer',
+            'rata_pretest' => 'decimal:2',
+            'rata_posttest' => 'decimal:2',
+            'jumlah_diukur' => 'integer',
+            'jumlah_berisiko' => 'integer',
+            'dikirim_at' => 'datetime',
         ];
     }
 
-    public function kelas(): BelongsTo
+    public function sesiKelas(): BelongsTo
     {
-        return $this->belongsTo(Kelas::class);
+        return $this->belongsTo(SesiKelas::class);
     }
 
-    public function posyandu(): BelongsTo
+    public function kader(): BelongsTo
     {
-        return $this->belongsTo(Posyandu::class);
-    }
-
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'kader_id');
     }
 }
