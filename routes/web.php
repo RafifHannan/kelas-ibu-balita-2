@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\PosyanduController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -37,6 +38,7 @@ Route::middleware('auth')->group(function () {
             ->name('admin.')
             ->group(function () {
                 Route::resource('posyandu', PosyanduController::class);
+                Route::resource('akun', AkunController::class);
             });
 
         Route::get('/kader/dashboard', [DashboardController::class, 'index'])
