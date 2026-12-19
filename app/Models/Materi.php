@@ -2,39 +2,37 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Materi extends Model
 {
+    use HasFactory;
+
     protected $table = 'materi';
 
     protected $fillable = [
         'judul',
-        'kategori',
-        'kelompok_usia',
-        'tipe',
         'deskripsi',
+        'kategori',
+        'tipe_konten',
         'konten',
         'file_path',
-        'file_nama',
-        'file_ukuran',
+        'link_url',
+        'created_by',
     ];
 
-    protected function casts(): array
+    public function creator(): BelongsTo
     {
-        return [
-            'file_ukuran' => 'integer',
-        ];
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function kelas(): BelongsToMany
     {
-        return $this->belongsToMany(
-            Kelas::class,
-            'kelas_materi',
-            'materi_id',
-            'kelas_id'
-        );
+        return $this->belongsToMany(Kelas::class, 'kelas_materi', 'materi_id', 'kelas_id')
+            ->withPivot('distributed_at')
+            ->withTimestamps();
     }
 }

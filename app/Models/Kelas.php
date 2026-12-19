@@ -50,11 +50,8 @@ class Kelas extends Model
 
     public function materi(): BelongsToMany
     {
-        return $this->belongsToMany(
-            Materi::class,
-            'kelas_materi',
-            'kelas_id',
-            'materi_id'
-        );
+        return $this->belongsToMany(Materi::class, 'kelas_materi', 'kelas_id', 'materi_id')
+            ->withPivot('distributed_at')
+            ->withTimestamps();
     }
 }
