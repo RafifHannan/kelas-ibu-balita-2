@@ -1,10 +1,13 @@
 <?php
 
+use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\DistribusiController;
 use App\Http\Controllers\Admin\MateriController;
+use App\Http\Controllers\Admin\PosyanduController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Kader\IbuWaliController;
 use App\Http\Controllers\MateriAksesController;
 use Illuminate\Support\Facades\Route;
 
@@ -31,28 +34,40 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('password.changed')->group(function () {
         // Admin Routes
-        Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-            Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-            Route::resource('materi', MateriController::class)->except(['show']);
+        Route::middleware('role:admin')
+            ->prefix('admin')
+            ->name('admin.')
+            ->group(function () {
+                Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+                Route::resource('posyandu', PosyanduController::class);
+                Route::resource('akun', AkunController::class);
+                Route::resource('materi', MateriController::class)->except(['show']);
 
-            Route::get('/distribusi', [DistribusiController::class, 'index'])->name('distribusi.index');
-            Route::post('/distribusi', [DistribusiController::class, 'store'])->name('distribusi.store');
-            Route::delete('/distribusi/{materi}/{kelas}', [DistribusiController::class, 'destroy'])->name('distribusi.destroy');
-        });
+                Route::get('/distribusi', [DistribusiController::class, 'index'])->name('distribusi.index');
+                Route::post('/distribusi', [DistribusiController::class, 'store'])->name('distribusi.store');
+                Route::delete('/distribusi/{materi}/{kelas}', [DistribusiController::class, 'destroy'])->name('distribusi.destroy');
+            });
 
         // Kader Routes
-        Route::middleware('role:kader')->prefix('kader')->name('kader.')->group(function () {
-            Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-            Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
-            Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
-        });
+        Route::middleware('role:kader')
+            ->prefix('kader')
+            ->name('kader.')
+            ->group(function () {
+                Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+                Route::resource('ibu', IbuWaliController::class);
+                Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
+                Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
+            });
 
         // Ibu Routes
-        Route::middleware('role:ibu')->prefix('ibu')->name('ibu.')->group(function () {
-            Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-            Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
-            Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
-        });
+        Route::middleware('role:ibu')
+            ->prefix('ibu')
+            ->name('ibu.')
+            ->group(function () {
+                Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+                Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
+                Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
+            });
 
         // Shared Fallback Routes for Materi Views
         Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
