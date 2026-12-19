@@ -12,30 +12,28 @@ class Kelas extends Model
     protected $table = 'kelas';
 
     protected $fillable = [
-        'nama',
-        'kelompok_usia',
         'posyandu_id',
-        'kader_id',
-        'lokasi',
+        'nama_kelas',
+        'kelompok_usia',
+        'usia_min_bulan',
+        'usia_max_bulan',
         'kapasitas',
-        'status',
+        'is_active',
     ];
 
     protected function casts(): array
     {
         return [
+            'usia_min_bulan' => 'integer',
+            'usia_max_bulan' => 'integer',
             'kapasitas' => 'integer',
+            'is_active' => 'boolean',
         ];
     }
 
     public function posyandu(): BelongsTo
     {
         return $this->belongsTo(Posyandu::class);
-    }
-
-    public function kader(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'kader_id');
     }
 
     public function balita(): HasMany

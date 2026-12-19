@@ -16,11 +16,12 @@ class MateriAksesController extends Controller
 
         if ($user->role === 'kader') {
             $query->whereHas('kelas', function ($q) use ($user) {
-                $q->where('kader_id', $user->id);
+                $q->where('posyandu_id', $user->posyandu_id ?? 0);
             });
         } elseif ($user->role === 'ibu') {
-            $query->whereHas('kelas.balita', function ($q) use ($user) {
-                $q->where('ibu_wali_id', $user->ibu_wali_id ?? 0);
+            $query->whereHas('kelas', function ($q) use ($user) {
+                $q->where('posyandu_id', $user->posyandu_id ?? 0)
+                  ->orWhereHas('balita', fn ($b) => $b->where('ibu_wali_id', $user->ibu_wali_id ?? 0));
             });
         }
 
@@ -42,11 +43,14 @@ class MateriAksesController extends Controller
         $user = Auth::user();
 
         if ($user->role === 'kader') {
-            $hasAccess = $materi->kelas()->where('kader_id', $user->id)->exists();
+            $hasAccess = $materi->kelas()->where('posyandu_id', $user->posyandu_id ?? 0)->exists();
             abort_unless($hasAccess, 403, 'Anda tidak memiliki akses ke materi ini.');
         } elseif ($user->role === 'ibu') {
             $hasAccess = $materi->kelas()
-                ->whereHas('balita', fn ($q) => $q->where('ibu_wali_id', $user->ibu_wali_id ?? 0))
+                ->where(function ($q) use ($user) {
+                    $q->where('posyandu_id', $user->posyandu_id ?? 0)
+                      ->orWhereHas('balita', fn ($b) => $b->where('ibu_wali_id', $user->ibu_wali_id ?? 0));
+                })
                 ->exists();
             abort_unless($hasAccess, 403, 'Materi ini belum dibagikan ke kelas Anda.');
         }

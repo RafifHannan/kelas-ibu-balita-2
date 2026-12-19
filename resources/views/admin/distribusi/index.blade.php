@@ -39,7 +39,7 @@
                             <input type="checkbox" name="kelas_ids[]" value="{{ $kelas->id }}"
                                    class="mt-1 rounded border-gray-300 text-emerald-600">
                             <span>
-                                <span class="font-medium text-gray-800">{{ $kelas->nama }}</span>
+                                <span class="font-medium text-gray-800">{{ $kelas->nama_kelas }}</span>
                                 <span class="block text-xs text-gray-500">{{ $kelas->posyandu->nama ?? 'Posyandu' }}</span>
                             </span>
                         </label>
@@ -74,7 +74,7 @@
                         <div class="flex flex-wrap gap-2 mt-2">
                             @foreach($materi->kelas as $kelas)
                                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                    {{ $kelas->nama }}
+                                    {{ $kelas->nama_kelas }}
                                     <form method="POST" action="{{ route('admin.distribusi.destroy', [$materi, $kelas]) }}" class="inline">
                                         @csrf
                                         @method('DELETE')

@@ -16,6 +16,7 @@ class MaterialManagementTest extends TestCase
     public function test_admin_can_create_update_and_delete_materi(): void
     {
         $admin = User::factory()->create([
+            'username' => 'admin_materi_test',
             'role' => 'admin',
             'must_change_password' => false,
         ]);
@@ -58,28 +59,33 @@ class MaterialManagementTest extends TestCase
     public function test_admin_can_distribute_materi_to_kelas_and_kader_can_access_it(): void
     {
         $admin = User::factory()->create([
+            'username' => 'admin_distribusi_test',
             'role' => 'admin',
-            'must_change_password' => false,
-        ]);
-
-        $kader = User::factory()->create([
-            'role' => 'kader',
             'must_change_password' => false,
         ]);
 
         $posyandu = Posyandu::create([
             'nama' => 'Posyandu Melati 1',
-            'alamat' => 'Desa Sumbang',
+            'alamat' => 'Jl. Raya Sumbang',
+            'desa' => 'Sumbang',
+            'kecamatan' => 'Sumbang',
+        ]);
+
+        $kader = User::factory()->create([
+            'username' => 'kader_materi_test',
+            'role' => 'kader',
+            'posyandu_id' => $posyandu->id,
+            'must_change_password' => false,
         ]);
 
         $kelas = Kelas::create([
-            'nama' => 'Kelas Balita Usia 1-2 Tahun',
-            'kelompok_usia' => '1-2 Tahun',
             'posyandu_id' => $posyandu->id,
-            'kader_id' => $kader->id,
-            'lokasi' => 'Balai Desa',
+            'nama_kelas' => 'Kelas Balita Usia 1-2 Tahun',
+            'kelompok_usia' => '1-2 Tahun',
+            'usia_min_bulan' => 12,
+            'usia_max_bulan' => 24,
             'kapasitas' => 20,
-            'status' => 'aktif',
+            'is_active' => true,
         ]);
 
         $materi = Materi::create([

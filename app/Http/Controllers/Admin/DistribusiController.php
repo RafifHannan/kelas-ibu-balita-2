@@ -14,7 +14,7 @@ class DistribusiController extends Controller
     public function index(): View
     {
         $materis = Materi::with(['kelas.posyandu'])->latest()->get();
-        $kelasList = Kelas::with('posyandu')->orderBy('nama')->get();
+        $kelasList = Kelas::with('posyandu')->orderBy('nama_kelas')->get();
 
         return view('admin.distribusi.index', compact('materis', 'kelasList'));
     }
