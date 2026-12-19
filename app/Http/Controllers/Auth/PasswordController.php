@@ -13,7 +13,7 @@ class PasswordController extends Controller
 {
     public function edit(): View
     {
-        return view('auth.password-change');
+        return view('auth.password-changed');
     }
 
     public function update(Request $request): RedirectResponse
