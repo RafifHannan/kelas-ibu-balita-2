@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\AkunController;
+use App\Http\Controllers\Admin\DistribusiController;
+use App\Http\Controllers\Admin\MateriController;
 use App\Http\Controllers\Admin\PosyanduController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Kader\IbuWaliController;
+use App\Http\Controllers\MateriAksesController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
@@ -40,6 +43,11 @@ Route::middleware('auth')->group(function () {
             ->group(function () {
                 Route::resource('posyandu', PosyanduController::class);
                 Route::resource('akun', AkunController::class);
+                Route::resource('materi', MateriController::class)->except(['show']);
+
+                Route::get('/distribusi', [DistribusiController::class, 'index'])->name('distribusi.index');
+                Route::post('/distribusi', [DistribusiController::class, 'store'])->name('distribusi.store');
+                Route::delete('/distribusi/{materi}/{kelas}', [DistribusiController::class, 'destroy'])->name('distribusi.destroy');
             });
 
         Route::middleware('role:kader')
@@ -50,10 +58,23 @@ Route::middleware('auth')->group(function () {
                     ->name('dashboard');
 
                 Route::resource('ibu', IbuWaliController::class);
+                Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
+                Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
             });
 
         Route::get('/ibu/dashboard', [DashboardController::class, 'index'])
             ->middleware('role:ibu')
             ->name('ibu.dashboard');
+
+        Route::middleware('role:ibu')
+            ->prefix('ibu')
+            ->name('ibu.')
+            ->group(function () {
+                Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
+                Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
+            });
+
+        Route::get('/materi', [MateriAksesController::class, 'index'])->name('materi.index');
+        Route::get('/materi/{materi}', [MateriAksesController::class, 'show'])->name('materi.show');
     });
 });
